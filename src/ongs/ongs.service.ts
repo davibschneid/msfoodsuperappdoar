@@ -52,6 +52,8 @@ export class OngsService implements OnApplicationBootstrap {
       cnpj: (data.cnpj as string) ?? '',
       name: (data.name as string) ?? '',
       email: (data.email as string) ?? '',
+      phone: (data.phone as string) ?? '',
+      whatsapp: (data.whatsapp as string) ?? '',
       cep: (data.cep as string) ?? '',
       city: (data.city as string) ?? '',
       state: (data.state as string) ?? '',
@@ -99,6 +101,8 @@ export class OngsService implements OnApplicationBootstrap {
       cnpj: dto.cnpj,
       name: dto.name,
       email: dto.email ?? '',
+      phone: dto.phone ?? '',
+      whatsapp: dto.whatsapp ?? '',
       cep: dto.cep,
       city: dto.city,
       state: dto.state,
@@ -210,6 +214,8 @@ export class OngsService implements OnApplicationBootstrap {
     if (dto.cnpj !== undefined) updateData.cnpj = dto.cnpj;
     if (dto.name !== undefined) updateData.name = dto.name;
     if (dto.email !== undefined) updateData.email = dto.email;
+    if (dto.phone !== undefined) updateData.phone = dto.phone;
+    if (dto.whatsapp !== undefined) updateData.whatsapp = dto.whatsapp;
     if (dto.cep !== undefined) updateData.cep = dto.cep;
     if (dto.city !== undefined) updateData.city = dto.city;
     if (dto.state !== undefined) updateData.state = dto.state;
@@ -316,12 +322,18 @@ export class OngsService implements OnApplicationBootstrap {
       .collection(this.COLLECTION)
       .where('category', '==', this.CATEGORY)
       .get()
-      .then((snapshot) => {
+      .then(async (snapshot) => {
         const records = snapshot.docs
           .map((doc) =>
             this.toResponse(doc.id, doc.data() as Record<string, unknown>),
           )
           .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+        const portalIds = await this.portalPartnerIds(records.map((r) => r.id));
+        if (portalIds.size > 0) {
+          records.forEach((r) => {
+            r.portalPartner = portalIds.has(r.id);
+          });
+        }
         if (generation === this.cacheGeneration) {
           this.cachedOngs = records;
           this.cachedVersion = version;
@@ -334,6 +346,21 @@ export class OngsService implements OnApplicationBootstrap {
       });
     this.cacheLoad = load;
     return load;
+  }
+
+  private async portalPartnerIds(ongIds: string[]): Promise<Set<string>> {
+    try {
+      const ids = new Set(ongIds);
+      const snapshot = await this.firebaseService.collection('ongNeeds').get();
+      const result = new Set<string>();
+      snapshot.docs.forEach((doc) => {
+        const source = (doc.data() as { source?: string }).source;
+        if (source === 'portal' && ids.has(doc.id)) result.add(doc.id);
+      });
+      return result;
+    } catch {
+      return new Set();
+    }
   }
 
   private invalidateCache(): void {

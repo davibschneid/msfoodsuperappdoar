@@ -24,6 +24,16 @@ export class CreateOngDto {
   @IsOptional()
   email?: string;
 
+  @ApiPropertyOptional({ description: 'Telefone de contato da ONG' })
+  @IsString()
+  @IsOptional()
+  phone?: string;
+
+  @ApiPropertyOptional({ description: 'Número de WhatsApp da ONG' })
+  @IsString()
+  @IsOptional()
+  whatsapp?: string;
+
   @ApiProperty({ description: 'CEP' })
   @IsString()
   @IsNotEmpty()
@@ -137,6 +147,16 @@ export class UpdateOngDto {
   @ApiPropertyOptional()
   @IsString()
   @IsOptional()
+  phone?: string;
+
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
+  whatsapp?: string;
+
+  @ApiPropertyOptional()
+  @IsString()
+  @IsOptional()
   cep?: string;
 
   @ApiPropertyOptional()
@@ -226,6 +246,8 @@ export class OngResponseDto {
   cnpj: string;
   name: string;
   email: string;
+  phone?: string;
+  whatsapp?: string;
   cep: string;
   city: string;
   state: string;
@@ -246,4 +268,5 @@ export class OngResponseDto {
   dataCredenciamento: string;
   createdAt: string;
   updatedAt: string;
+  portalPartner?: boolean;
 }
