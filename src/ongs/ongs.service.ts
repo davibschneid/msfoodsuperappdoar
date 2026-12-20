@@ -54,6 +54,8 @@ export class OngsService implements OnApplicationBootstrap {
       email: (data.email as string) ?? '',
       phone: (data.phone as string) ?? '',
       whatsapp: (data.whatsapp as string) ?? '',
+      phone2: (data.phone2 as string) ?? '',
+      whatsapp2: (data.whatsapp2 as string) ?? '',
       cep: (data.cep as string) ?? '',
       city: (data.city as string) ?? '',
       state: (data.state as string) ?? '',
@@ -103,6 +105,8 @@ export class OngsService implements OnApplicationBootstrap {
       email: dto.email ?? '',
       phone: dto.phone ?? '',
       whatsapp: dto.whatsapp ?? '',
+      phone2: dto.phone2 ?? '',
+      whatsapp2: dto.whatsapp2 ?? '',
       cep: dto.cep,
       city: dto.city,
       state: dto.state,
@@ -216,6 +220,8 @@ export class OngsService implements OnApplicationBootstrap {
     if (dto.email !== undefined) updateData.email = dto.email;
     if (dto.phone !== undefined) updateData.phone = dto.phone;
     if (dto.whatsapp !== undefined) updateData.whatsapp = dto.whatsapp;
+    if (dto.phone2 !== undefined) updateData.phone2 = dto.phone2;
+    if (dto.whatsapp2 !== undefined) updateData.whatsapp2 = dto.whatsapp2;
     if (dto.cep !== undefined) updateData.cep = dto.cep;
     if (dto.city !== undefined) updateData.city = dto.city;
     if (dto.state !== undefined) updateData.state = dto.state;

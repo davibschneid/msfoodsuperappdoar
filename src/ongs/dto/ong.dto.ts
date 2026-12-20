@@ -34,6 +34,16 @@ export class CreateOngDto {
   @IsOptional()
   whatsapp?: string;
 
+  @ApiPropertyOptional({ description: 'Segundo telefone de contato (opcional)' })
+  @IsString()
+  @IsOptional()
+  phone2?: string;
+
+  @ApiPropertyOptional({ description: 'Segundo WhatsApp de contato (opcional)' })
+  @IsString()
+  @IsOptional()
+  whatsapp2?: string;
+
   @ApiProperty({ description: 'CEP' })
   @IsString()
   @IsNotEmpty()
@@ -154,6 +164,16 @@ export class UpdateOngDto {
   @IsOptional()
   whatsapp?: string;
 
+  @ApiPropertyOptional({ description: 'Segundo telefone de contato (opcional)' })
+  @IsString()
+  @IsOptional()
+  phone2?: string;
+
+  @ApiPropertyOptional({ description: 'Segundo WhatsApp de contato (opcional)' })
+  @IsString()
+  @IsOptional()
+  whatsapp2?: string;
+
   @ApiPropertyOptional()
   @IsString()
   @IsOptional()
@@ -248,6 +268,8 @@ export class OngResponseDto {
   email: string;
   phone?: string;
   whatsapp?: string;
+  phone2?: string;
+  whatsapp2?: string;
   cep: string;
   city: string;
   state: string;
